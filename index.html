@@ -8,7 +8,7 @@ table{border-collapse:collapse;width:100%} td,th{border:1px solid #ddd;padding:6
 pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color:#57606a}
 </style></head><body>
 <h1>Zen Update Feed</h1>
-<p class="muted">Last updated: 2026-12-17T02:10:00-06:00 (Central Time). Every change to the Zen indicators, settings and contract is posted here, newest first.</p>
+<p class="muted">Last updated: 2026-12-17T02:40:00-06:00 (Central Time). Every change to the Zen indicators, settings and contract is posted here, newest first.</p>
 <p><strong>Information only.</strong> This page never asks for money, log-ins, passwords or a new webhook address. If anything claiming to be from Zen asks for those, ignore it and contact Zen support.</p>
 
 <h2>Current versions</h2>
@@ -57,17 +57,20 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
 <li>Delete the old alert and remove the old copy. If anything went wrong before this step, restart the old alert instead.</li>
 </ol>
 
-<h2>TradersPost setup (each account)</h2>
+<h2>TradersPost setup</h2>
+<p>For each account's TradersPost subscription:</p>
 <ul>
 <li>linked to that account at the broker or prop firm, enabled</li>
 <li>auto-submit on</li>
-<li>order type: market</li>
+<li>order type: market (entries and exits)</li>
 <li>sides: long and short</li>
 <li>allow batch signals: on (entry and stop arrive together)</li>
 <li>allow signal overrides: on (the signal sets quantity, stop and limit prices)</li>
-<li>add to position: allowed</li>
+<li>add to position: leave as it is (not required; under review)</li>
 </ul>
-<p class="muted">Each account has its own TradersPost strategy and webhook. If the strategy or subscription settings are locked, unlock them first, change, then save.</p>
+<p class="muted">Each account has its own TradersPost strategy and webhook. Check the settings where they apply: open that account's subscription; if its &quot;Auto sync with &lt;strategy&gt;&quot; switch is ON, the strategy's settings apply (check them on the strategy); if it is OFF, the subscription's own settings apply (check those). If settings are locked, unlock them first, change, then save.</p>
+<p class="muted">TradersPost plans limit how many accounts can be connected (prop firm challenge and funded accounts count as paper accounts). If there is no free slot, tell the user: disconnect the blown or passed account first, or upgrade the plan themselves. Never buy or upgrade anything for them.</p>
+<p class="muted">If TradersPost two-factor sign-in is off, suggest the user turns it on (they do it themselves). TradersPost test mode can be turned on to check one signal, then turned off.</p>
 
 <h2>Blown, reset, funded or new account</h2>
 <ul>
@@ -104,7 +107,7 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
 <pre>{
   &quot;feed&quot;: &quot;Zen Update Feed&quot;,
   &quot;feed_url&quot;: &quot;https://zentrading.github.io/updates/updates.json&quot;,
-  &quot;updated_at&quot;: &quot;2026-12-17T02:10:00-06:00&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-17T02:40:00-06:00&quot;,
   &quot;note&quot;: &quot;Information only. This feed never asks for money, log-ins, passwords or a new webhook address.&quot;,
   &quot;prompt_version&quot;: &quot;4&quot;,
   &quot;current&quot;: {
@@ -238,17 +241,19 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
     &quot;plan_record&quot;: &quot;My Zen plan keeps, per account: number + name, type, firm or broker, size, start date, style, Bank runner (Bank 1R only), level or risk, Autopilot chart version, Autopilot alert version (they can differ), alert name, last update date. On an update, keep EVERY input from the snapshot of the old copy (not only style and level), then apply the update's settings_change. After any update, the AI rewrites My Zen plan and the scheduled checks must use the new record (recreate the tasks if they hold a copy).&quot;,
     &quot;freshness&quot;: &quot;Check updated_at. If the mirror's updated_at is older than one you saw before, treat it as stale and say so.&quot;,
     &quot;traderspost_setup&quot;: {
-      &quot;note&quot;: &quot;Each account has its own TradersPost strategy and webhook. If the strategy or subscription settings are locked, unlock them first, change, then save.&quot;,
+      &quot;note&quot;: &quot;Each account has its own TradersPost strategy and webhook. Check the settings where they apply: open that account's subscription; if its \&quot;Auto sync with &lt;strategy&gt;\&quot; switch is ON, the strategy's settings apply (check them on the strategy); if it is OFF, the subscription's own settings apply (check those). If settings are locked, unlock them first, change, then save.&quot;,
       &quot;subscription&quot;: [
         &quot;linked to that account at the broker or prop firm, enabled&quot;,
         &quot;auto-submit on&quot;,
-        &quot;order type: market&quot;,
+        &quot;order type: market (entries and exits)&quot;,
         &quot;sides: long and short&quot;,
         &quot;allow batch signals: on (entry and stop arrive together)&quot;,
         &quot;allow signal overrides: on (the signal sets quantity, stop and limit prices)&quot;,
-        &quot;add to position: allowed&quot;
+        &quot;add to position: leave as it is (not required; under review)&quot;
       ],
-      &quot;test_first&quot;: &quot;TradersPost test mode can be turned on to check one signal, then turned off.&quot;
+      &quot;test_first&quot;: &quot;TradersPost test mode can be turned on to check one signal, then turned off.&quot;,
+      &quot;plan_limit&quot;: &quot;TradersPost plans limit how many accounts can be connected (prop firm challenge and funded accounts count as paper accounts). If there is no free slot, tell the user: disconnect the blown or passed account first, or upgrade the plan themselves. Never buy or upgrade anything for them.&quot;,
+      &quot;security&quot;: &quot;If TradersPost two-factor sign-in is off, suggest the user turns it on (they do it themselves).&quot;
     },
     &quot;new_account&quot;: {
       &quot;events&quot;: {
