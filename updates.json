@@ -1,0 +1,130 @@
+{
+  "feed": "Zen Update Feed",
+  "updated_at": "2026-12-16T21:45:00-06:00",
+  "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
+  "current": {
+    "breakout": "v1.50",
+    "autopilot_eval": "v0.96",
+    "autopilot_funded": "v0.92",
+    "autopilot_live_cash": "v1.05",
+    "contract": "CME_MINI:MNQH2027",
+    "chart": "15 minutes",
+    "next_roll": "March 2027 (date will be posted here)"
+  },
+  "actions": [
+    "update_indicator",
+    "recreate_alert",
+    "change_setting",
+    "roll_contract",
+    "traderspost_setting",
+    "info_only"
+  ],
+  "updates": [
+    {
+      "id": "2026-12-16-live-cash-v105",
+      "date": "2026-12-16",
+      "posted_at": "2026-12-16T21:00:00-06:00",
+      "product": "Autopilot Live Cash",
+      "version": "v1.05",
+      "affects": {
+        "account": [
+          "Live cash"
+        ],
+        "style": [
+          "all"
+        ],
+        "risk": [
+          "all"
+        ]
+      },
+      "urgency": "normal",
+      "action": [
+        "update_indicator",
+        "recreate_alert"
+      ],
+      "only_when_flat": true,
+      "settings_change": {
+        "input": "Trading style · Live cash",
+        "from": "Swing Full Close",
+        "to": "choose another style (Swing Full Close was removed)"
+      },
+      "summary": "New risk level Account Flip · 5.3% (high risk). Swing Full Close removed. Fixed: the take-profit sold one contract too many when contracts split evenly."
+    },
+    {
+      "id": "2026-12-16-funded-v092",
+      "date": "2026-12-16",
+      "posted_at": "2026-12-16T20:38:00-06:00",
+      "product": "Autopilot Funded",
+      "version": "v0.92",
+      "affects": {
+        "account": [
+          "Funded"
+        ],
+        "firm": [
+          "Topstep"
+        ],
+        "level": [
+          "all"
+        ]
+      },
+      "urgency": "normal",
+      "action": [
+        "update_indicator",
+        "recreate_alert"
+      ],
+      "only_when_flat": true,
+      "settings_change": null,
+      "summary": "Fixed: the take-profit sold one contract too many when contracts split evenly."
+    },
+    {
+      "id": "2026-12-16-eval-v096",
+      "date": "2026-12-16",
+      "posted_at": "2026-12-16T20:22:00-06:00",
+      "product": "Autopilot Eval",
+      "version": "v0.96",
+      "affects": {
+        "account": [
+          "Challenge"
+        ],
+        "firm": [
+          "Topstep"
+        ],
+        "style": [
+          "Swing 3.65R",
+          "Bank 1R"
+        ],
+        "level": [
+          "all"
+        ]
+      },
+      "urgency": "normal",
+      "action": [
+        "update_indicator",
+        "recreate_alert"
+      ],
+      "only_when_flat": true,
+      "settings_change": null,
+      "summary": "Fixed: the take-profit sold one contract too many when contracts split evenly. Fixed: on a day the daily cap was hit, the ledger could show more than the cap."
+    },
+    {
+      "id": "2026-12-16-breakout-v150",
+      "date": "2026-12-16",
+      "posted_at": "2026-12-16T20:18:00-06:00",
+      "product": "Breakout",
+      "version": "v1.50",
+      "affects": {
+        "account": [
+          "everyone"
+        ]
+      },
+      "urgency": "normal",
+      "action": [
+        "update_indicator",
+        "recreate_alert"
+      ],
+      "only_when_flat": true,
+      "settings_change": null,
+      "summary": "A day stopped by the daily cap is now tagged (no new trades that session; skipped tag and ledger row on a blocked breakout). While a breakout candle is forming, a tag next to price shows the grade (A+ / B+ / C) and the minutes to the close."
+    }
+  ]
+}
