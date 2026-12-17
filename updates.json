@@ -1,7 +1,7 @@
 {
   "feed": "Zen Update Feed",
   "feed_url": "https://zentrading.github.io/updates/updates.json",
-  "updated_at": "2026-12-17T00:55:00-06:00",
+  "updated_at": "2026-12-17T00:35:00-06:00",
   "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
   "prompt_version": "4",
   "current": {
@@ -125,8 +125,8 @@
       "save the copy's settings (not the webhook)",
       "stop (don't delete) the old alert",
       "add the new version and enter the same settings",
-      "create or edit the account's alert to use the new copy, same webhook",
-      "check: alert active, name shows the new version, alarm-clock icon on the new copy",
+      "create a NEW alert for the new copy with the same webhook (editing the old alert is not approved yet)",
+      "check: alert active, name per alert_name, alarm-clock icon on the new copy",
       "delete the old alert and remove the old copy"
     ],
     "rollback": "If any step fails: remove the new alert and copy, restart the old alert, tell the user which version is running. If the old alert can't restart, tell the user right away that Autopilot is not running on that account.",
@@ -148,16 +148,21 @@
       "test_first": "TradersPost test mode can be turned on to check one signal, then turned off."
     },
     "new_account": {
-      "when": "A prop account was blown or reset, or the user opens a new account and wants it on an existing plan.",
+      "events": {
+        "blown": "keep the plan account number and settings; retire the blown account; new start date; verify size; replace its My Zen plan record",
+        "reset": "same account at the firm, reset: keep number and settings; new start date; verify size; update the record",
+        "additional": "a new plan account: new number, its own TradersPost strategy and webhook, configure it; add a record; other accounts untouched"
+      },
       "steps": [
-        "Ask which account in My Zen plan it replaces (or that it is new), its new number/nickname at the firm, size and start date.",
-        "TradersPost: in the broker/prop connection, find the new account, name it like the alert (e.g. \"Topstep - Challenge Bank\") and enable it; disable the old blown account.",
-        "TradersPost: point that account's strategy subscription at the new account and check every traderspost_setup item (unlock if locked). The strategy's webhook normally stays the same; read it there, never show it.",
-        "TradingView: in that account's Autopilot copy set the new account start date and size (keep every other setting); do the same in that account's Breakout copy.",
-        "Re-create that account's Autopilot alert (and its Breakout alert, no webhook) per update_order, inside a maintenance window while flat, with the same webhook and the alert name per alert_name.",
-        "Check the alert is active, the legend shows the new start date/size, and update My Zen plan (new start date, alert date, versions)."
+        "Ask which event it is (blown, reset or additional), which plan account, the new nickname at the firm, size and start date.",
+        "Check it is inside a maintenance window and that account is flat (no position or working order at the broker).",
+        "STOP that account's old Autopilot alert first (isolate it) so nothing can reach either account while you work.",
+        "TradersPost: find the new account in the broker/prop connection, name it like the alert (e.g. \"Topstep - Challenge Bank\"), enable it; disable the blown one. Point that account's strategy subscription at the new account only (one strategy = one account; no extra subscriptions) and check every traderspost_setup item (unlock if locked). The webhook normally stays the same; read it there, never show it.",
+        "TradingView: set the new start date and size in that account's Autopilot and Breakout copies, keep every other setting.",
+        "Create the new Autopilot alert (same webhook, name per alert_name) and the Breakout alert (no webhook). Check both, then ask the user before leaving the Autopilot alert on. Delete the old alerts.",
+        "Update My Zen plan and make sure the scheduled checks use it."
       ],
-      "note": "A blown account's old alert keeps trading the same webhook; if TradersPost still points at the blown account, orders are rejected, so the subscription change comes first."
+      "failure": "If a blown-account switch fails, do NOT restart the old alert (it would trade the blown account) and do not turn on an unchecked alert. Tell the user: \"<account> — switch not finished. Autopilot is NOT running on <account>. Your other accounts are unchanged.\""
     }
   },
   "actions": [
