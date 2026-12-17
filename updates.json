@@ -1,9 +1,9 @@
 {
   "feed": "Zen Update Feed",
   "feed_url": "https://zentrading.github.io/updates/updates.json",
-  "updated_at": "2026-12-16T23:50:00-06:00",
+  "updated_at": "2026-12-16T23:59:00-06:00",
   "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
-  "prompt_version": "2",
+  "prompt_version": "3",
   "current": {
     "breakout": "v1.50",
     "autopilot_eval": "v0.96",
@@ -28,8 +28,8 @@
       "autopilot": "that account's own TradersPost webhook; never shared between accounts"
     },
     "per_account": "one Autopilot copy and one Autopilot alert per account",
-    "alert_name": "ZEN <account> · <firm> <size> <type> · <style> <level or risk> · <version>  (example: ZEN A1 · Topstep 50K Challenge · Bank 1R Aggressive · v0.96)",
-    "breakout_alert_name": "ZEN BREAKOUT · <version>",
+    "alert_name": "<account #> · <account name> · <indicator> · <firm or broker> <size> · <style> · <level or risk>. Examples: \"4 · Challenge Bank · Autopilot Eval · Topstep 50K · Bank 2.5R · Aggressive\", \"1 · Express · Autopilot Funded · Topstep 50K · Dynamic 2R · Balanced\", \"2 · Live Cash · Autopilot Live Cash · Tradovate · K1 Max+ ⚡\"",
+    "breakout_alert_name": "same as that account's Autopilot alert, with \"Breakout\" as the indicator (e.g. \"4 · Challenge Bank · Breakout · Topstep 50K · Bank 2.5R · Aggressive\"); no webhook",
     "plan_inputs": [
       "account type (Challenge / Funded / Live cash)",
       "firm",
@@ -73,7 +73,7 @@
       "9:30 p.m. – 7:00 a.m.",
       "2:00 p.m. – 3:00 p.m."
     ],
-    "maintenance_rule": "Only inside a maintenance window, one account at a time, and only while that account is flat (no open trade, no ⏸ DAILY FLAT tag).",
+    "maintenance_rule": "Only inside a maintenance window, one account at a time, only while that account is flat (no open trade, no ⏸ DAILY FLAT tag) and the user confirms no open position or working order at the broker.",
     "update_order": [
       "save the copy's settings (not the webhook)",
       "stop (don't delete) the old alert",
@@ -83,7 +83,8 @@
       "delete the old alert and remove the old copy"
     ],
     "rollback": "If any step fails: remove the new alert and copy, restart the old alert, tell the user which version is running. If the old alert can't restart, tell the user right away that Autopilot is not running on that account.",
-    "notice_window_hours": 36
+    "alert_name_rule": "Every Zen alert is named this way, so each alert shows which account and indicator it is, the plan or risk level, and the firm or broker. The name is a label: the webhook must still match that account's TradersPost strategy.",
+    "notices": "A notice stays open until done, superseded, or past its deadline; info_only notices are told once."
   },
   "actions": [
     "update_indicator",
