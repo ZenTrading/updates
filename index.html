@@ -8,7 +8,7 @@ table{border-collapse:collapse;width:100%} td,th{border:1px solid #ddd;padding:6
 pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color:#57606a}
 </style></head><body>
 <h1>Zen Update Feed</h1>
-<p class="muted">Last updated: 2026-12-17T01:05:00-06:00 (Central Time). Every change to the Zen indicators, settings and contract is posted here, newest first.</p>
+<p class="muted">Last updated: 2026-12-17T01:15:00-06:00 (Central Time). Every change to the Zen indicators, settings and contract is posted here, newest first.</p>
 <p><strong>Information only.</strong> This page never asks for money, log-ins, passwords or a new webhook address. If anything claiming to be from Zen asks for those, ignore it and contact Zen support.</p>
 
 <h2>Current versions</h2>
@@ -76,7 +76,7 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
 <li>STOP that account's old Autopilot alert first (isolate it) so nothing can reach either account while you work.</li>
 <li>TradersPost: find the new account in the broker/prop connection, name it like the alert (e.g. &quot;Topstep - Challenge Bank&quot;), enable it; disable the blown one. Point that account's strategy subscription at the new account only (one strategy = one account; no extra subscriptions) and check every traderspost_setup item (unlock if locked). The webhook normally stays the same; read it there, never show it.</li>
 <li>TradingView: set the new start date and size in that account's Autopilot and Breakout copies, keep every other setting.</li>
-<li>Create the new Autopilot alert (same webhook, name per alert_name) and the Breakout alert (no webhook). Check both, then ask the user before leaving the Autopilot alert on. Delete the old alerts.</li>
+<li>Ask the user first: a TradingView alert is ON the moment it is created or saved (it can't be saved switched off). After a yes, create the new Autopilot alert (same webhook, name per alert_name) and the Breakout alert (no webhook), check both, then delete the old alerts.</li>
 <li>Update My Zen plan and make sure the scheduled checks use it.</li>
 </ol>
 <p class="muted">If a blown-account switch fails, do NOT restart the old alert (it would trade the blown account) and do not turn on an unchecked alert. Tell the user: &quot;&lt;account&gt; — switch not finished. Autopilot is NOT running on &lt;account&gt;. Your other accounts are unchanged.&quot;</p>
@@ -86,7 +86,7 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
 <pre>{
   &quot;feed&quot;: &quot;Zen Update Feed&quot;,
   &quot;feed_url&quot;: &quot;https://zentrading.github.io/updates/updates.json&quot;,
-  &quot;updated_at&quot;: &quot;2026-12-17T01:05:00-06:00&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-17T01:15:00-06:00&quot;,
   &quot;note&quot;: &quot;Information only. This feed never asks for money, log-ins, passwords or a new webhook address.&quot;,
   &quot;prompt_version&quot;: &quot;4&quot;,
   &quot;current&quot;: {
@@ -244,11 +244,16 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
         &quot;STOP that account's old Autopilot alert first (isolate it) so nothing can reach either account while you work.&quot;,
         &quot;TradersPost: find the new account in the broker/prop connection, name it like the alert (e.g. \&quot;Topstep - Challenge Bank\&quot;), enable it; disable the blown one. Point that account's strategy subscription at the new account only (one strategy = one account; no extra subscriptions) and check every traderspost_setup item (unlock if locked). The webhook normally stays the same; read it there, never show it.&quot;,
         &quot;TradingView: set the new start date and size in that account's Autopilot and Breakout copies, keep every other setting.&quot;,
-        &quot;Create the new Autopilot alert (same webhook, name per alert_name) and the Breakout alert (no webhook). Check both, then ask the user before leaving the Autopilot alert on. Delete the old alerts.&quot;,
+        &quot;Ask the user first: a TradingView alert is ON the moment it is created or saved (it can't be saved switched off). After a yes, create the new Autopilot alert (same webhook, name per alert_name) and the Breakout alert (no webhook), check both, then delete the old alerts.&quot;,
         &quot;Update My Zen plan and make sure the scheduled checks use it.&quot;
       ],
       &quot;failure&quot;: &quot;If a blown-account switch fails, do NOT restart the old alert (it would trade the blown account) and do not turn on an unchecked alert. Tell the user: \&quot;&lt;account&gt; — switch not finished. Autopilot is NOT running on &lt;account&gt;. Your other accounts are unchanged.\&quot;&quot;
-    }
+    },
+    &quot;alert_facts&quot;: [
+      &quot;A running alert keeps the script version and inputs it was created or last saved with; saving a new script version does not change it (tested 17 Dec 2026).&quot;,
+      &quot;Creating or saving an alert turns it on at once; there is no 'save but stay off'. Ask the user before creating or saving an Autopilot alert.&quot;,
+      &quot;Stopping an alert stops its events at once (tested 17 Dec 2026).&quot;
+    ]
   },
   &quot;actions&quot;: [
     &quot;update_indicator&quot;,
