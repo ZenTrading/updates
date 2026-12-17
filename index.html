@@ -8,7 +8,7 @@ table{border-collapse:collapse;width:100%} td,th{border:1px solid #ddd;padding:6
 pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color:#57606a}
 </style></head><body>
 <h1>Zen Update Feed</h1>
-<p class="muted">Last updated: 2026-12-16T23:50:00-06:00 (Central Time). Every change to the Zen indicators, settings and contract is posted here, newest first.</p>
+<p class="muted">Last updated: 2026-12-16T23:59:00-06:00 (Central Time). Every change to the Zen indicators, settings and contract is posted here, newest first.</p>
 <p><strong>Information only.</strong> This page never asks for money, log-ins, passwords or a new webhook address. If anything claiming to be from Zen asks for those, ignore it and contact Zen support.</p>
 
 <h2>Current versions</h2>
@@ -20,7 +20,7 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
 <tr><td>Zen Edge Autopilot · Live Cash</td><td>v1.05</td></tr>
 <tr><td>Contract</td><td>CME_MINI:MNQH2027, 15 minutes chart</td></tr>
 <tr><td>Next roll</td><td>March 2027 (date posted here at least a week ahead)</td></tr>
-<tr><td>Zen AI prompt</td><td>version 2</td></tr>
+<tr><td>Zen AI prompt</td><td>version 3</td></tr>
 </table>
 
 <h2>Updates (newest first)</h2>
@@ -40,10 +40,10 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
 <tr><td>Alert condition</td><td>The indicator copy, then &quot;Any alert() function call&quot;</td></tr>
 <tr><td>Webhook</td><td>Autopilot alerts only, each account its own TradersPost webhook. Breakout alerts never get one.</td></tr>
 <tr><td>Per account</td><td>One Autopilot copy and one Autopilot alert per account</td></tr>
-<tr><td>Alert name</td><td>ZEN A1 · Topstep 50K Challenge · Bank 1R Aggressive · v0.96 (account · firm size type · style level · version). Breakout: ZEN BREAKOUT · v1.50</td></tr>
+<tr><td>Alert name</td><td>Account # · account name · indicator · firm or broker + size · style · level or risk. Examples: 4 · Challenge Bank · Autopilot Eval · Topstep 50K · Bank 2.5R · Aggressive — 2 · Live Cash · Autopilot Live Cash · Tradovate · K1 Max+ ⚡. The Breakout alert has the same name with &quot;Breakout&quot; as the indicator.</td></tr>
 <tr><td>Settings each account needs</td><td>Account type, firm, size, style, level (or risk for live cash; K1 Max+ has none), start date</td></tr>
 <tr><td>Plan Guides</td><td>Swing: zentrading.s.gy/swing · Bank 1R: zentrading.s.gy/bank</td></tr>
-<tr><td>When to update</td><td>9:30 p.m. – 7:00 a.m. or 2:00 – 3:00 p.m. Central, only while that account is flat</td></tr>
+<tr><td>When to update</td><td>9:30 p.m. – 7:00 a.m. or 2:00 – 3:00 p.m. Central, only while that account is flat and you have checked there is no open position or order at your broker</td></tr>
 </table>
 
 <h2>How to update an indicator</h2>
@@ -62,9 +62,9 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
 <pre>{
   &quot;feed&quot;: &quot;Zen Update Feed&quot;,
   &quot;feed_url&quot;: &quot;https://zentrading.github.io/updates/updates.json&quot;,
-  &quot;updated_at&quot;: &quot;2026-12-16T23:50:00-06:00&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-16T23:59:00-06:00&quot;,
   &quot;note&quot;: &quot;Information only. This feed never asks for money, log-ins, passwords or a new webhook address.&quot;,
-  &quot;prompt_version&quot;: &quot;2&quot;,
+  &quot;prompt_version&quot;: &quot;3&quot;,
   &quot;current&quot;: {
     &quot;breakout&quot;: &quot;v1.50&quot;,
     &quot;autopilot_eval&quot;: &quot;v0.96&quot;,
@@ -89,8 +89,8 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
       &quot;autopilot&quot;: &quot;that account's own TradersPost webhook; never shared between accounts&quot;
     },
     &quot;per_account&quot;: &quot;one Autopilot copy and one Autopilot alert per account&quot;,
-    &quot;alert_name&quot;: &quot;ZEN &lt;account&gt; · &lt;firm&gt; &lt;size&gt; &lt;type&gt; · &lt;style&gt; &lt;level or risk&gt; · &lt;version&gt;  (example: ZEN A1 · Topstep 50K Challenge · Bank 1R Aggressive · v0.96)&quot;,
-    &quot;breakout_alert_name&quot;: &quot;ZEN BREAKOUT · &lt;version&gt;&quot;,
+    &quot;alert_name&quot;: &quot;&lt;account #&gt; · &lt;account name&gt; · &lt;indicator&gt; · &lt;firm or broker&gt; &lt;size&gt; · &lt;style&gt; · &lt;level or risk&gt;. Examples: \&quot;4 · Challenge Bank · Autopilot Eval · Topstep 50K · Bank 2.5R · Aggressive\&quot;, \&quot;1 · Express · Autopilot Funded · Topstep 50K · Dynamic 2R · Balanced\&quot;, \&quot;2 · Live Cash · Autopilot Live Cash · Tradovate · K1 Max+ ⚡\&quot;&quot;,
+    &quot;breakout_alert_name&quot;: &quot;same as that account's Autopilot alert, with \&quot;Breakout\&quot; as the indicator (e.g. \&quot;4 · Challenge Bank · Breakout · Topstep 50K · Bank 2.5R · Aggressive\&quot;); no webhook&quot;,
     &quot;plan_inputs&quot;: [
       &quot;account type (Challenge / Funded / Live cash)&quot;,
       &quot;firm&quot;,
@@ -134,7 +134,7 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
       &quot;9:30 p.m. – 7:00 a.m.&quot;,
       &quot;2:00 p.m. – 3:00 p.m.&quot;
     ],
-    &quot;maintenance_rule&quot;: &quot;Only inside a maintenance window, one account at a time, and only while that account is flat (no open trade, no ⏸ DAILY FLAT tag).&quot;,
+    &quot;maintenance_rule&quot;: &quot;Only inside a maintenance window, one account at a time, only while that account is flat (no open trade, no ⏸ DAILY FLAT tag) and the user confirms no open position or working order at the broker.&quot;,
     &quot;update_order&quot;: [
       &quot;save the copy's settings (not the webhook)&quot;,
       &quot;stop (don't delete) the old alert&quot;,
@@ -144,7 +144,8 @@ pre{background:#f6f8fa;padding:12px;overflow-x:auto;font-size:13px} .muted{color
       &quot;delete the old alert and remove the old copy&quot;
     ],
     &quot;rollback&quot;: &quot;If any step fails: remove the new alert and copy, restart the old alert, tell the user which version is running. If the old alert can't restart, tell the user right away that Autopilot is not running on that account.&quot;,
-    &quot;notice_window_hours&quot;: 36
+    &quot;alert_name_rule&quot;: &quot;Every Zen alert is named this way, so each alert shows which account and indicator it is, the plan or risk level, and the firm or broker. The name is a label: the webhook must still match that account's TradersPost strategy.&quot;,
+    &quot;notices&quot;: &quot;A notice stays open until done, superseded, or past its deadline; info_only notices are told once.&quot;
   },
   &quot;actions&quot;: [
     &quot;update_indicator&quot;,
