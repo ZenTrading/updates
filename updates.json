@@ -1,7 +1,7 @@
 {
   "feed": "Zen Update Feed",
   "feed_url": "https://zentrading.github.io/updates/updates.json",
-  "updated_at": "2026-12-17T00:30:00-06:00",
+  "updated_at": "2026-12-17T00:45:00-06:00",
   "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
   "prompt_version": "3",
   "current": {
@@ -133,7 +133,32 @@
     "alert_name_rule": "Every Zen alert is named this way, so each alert shows which account and indicator it is, the plan or risk level, and the firm or broker. The name is a label: the webhook must still match that account's TradersPost strategy.",
     "notices": "A notice stays open until done, superseded, or past its deadline; info_only notices are told once.",
     "plan_record": "My Zen plan keeps, per account: number + name, type, firm or broker, size, start date, style, Bank runner (Bank 1R only), level or risk, Autopilot chart version, Autopilot alert version (they can differ), alert name, last update date. On an update, keep EVERY input from the snapshot of the old copy (not only style and level), then apply the update's settings_change. After any update, the AI rewrites My Zen plan and the scheduled checks must use the new record (recreate the tasks if they hold a copy).",
-    "freshness": "Check updated_at. If the mirror's updated_at is older than one you saw before, treat it as stale and say so."
+    "freshness": "Check updated_at. If the mirror's updated_at is older than one you saw before, treat it as stale and say so.",
+    "traderspost_setup": {
+      "note": "Each account has its own TradersPost strategy and webhook. If the strategy or subscription settings are locked, unlock them first, change, then save.",
+      "subscription": [
+        "linked to that account at the broker or prop firm, enabled",
+        "auto-submit on",
+        "order type: market",
+        "sides: long and short",
+        "allow batch signals: on (entry and stop arrive together)",
+        "allow signal overrides: on (the signal sets quantity, stop and limit prices)",
+        "add to position: allowed"
+      ],
+      "test_first": "TradersPost test mode can be turned on to check one signal, then turned off."
+    },
+    "new_account": {
+      "when": "A prop account was blown or reset, or the user opens a new account and wants it on an existing plan.",
+      "steps": [
+        "Ask which account in My Zen plan it replaces (or that it is new), its new number/nickname at the firm, size and start date.",
+        "TradersPost: in the broker/prop connection, find the new account, name it like the alert (e.g. \"Topstep - Challenge Bank\") and enable it; disable the old blown account.",
+        "TradersPost: point that account's strategy subscription at the new account and check every traderspost_setup item (unlock if locked). The strategy's webhook normally stays the same; read it there, never show it.",
+        "TradingView: in that account's Autopilot copy set the new account start date and size (keep every other setting); do the same in that account's Breakout copy.",
+        "Re-create that account's Autopilot alert (and its Breakout alert, no webhook) per update_order, inside a maintenance window while flat, with the same webhook and the alert name per alert_name.",
+        "Check the alert is active, the legend shows the new start date/size, and update My Zen plan (new start date, alert date, versions)."
+      ],
+      "note": "A blown account's old alert keeps trading the same webhook; if TradersPost still points at the blown account, orders are rejected, so the subscription change comes first."
+    }
   },
   "actions": [
     "update_indicator",
