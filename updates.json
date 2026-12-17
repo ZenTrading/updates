@@ -1,9 +1,9 @@
 {
   "feed": "Zen Update Feed",
   "feed_url": "https://zentrading.github.io/updates/updates.json",
-  "updated_at": "2026-12-17T00:45:00-06:00",
+  "updated_at": "2026-12-17T00:55:00-06:00",
   "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
-  "prompt_version": "3",
+  "prompt_version": "4",
   "current": {
     "breakout": "v1.50",
     "autopilot_eval": "v0.96",
