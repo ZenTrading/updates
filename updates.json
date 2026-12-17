@@ -1,7 +1,7 @@
 {
   "feed": "Zen Update Feed",
   "feed_url": "https://zentrading.github.io/updates/updates.json",
-  "updated_at": "2026-12-17T01:05:00-06:00",
+  "updated_at": "2026-12-17T01:15:00-06:00",
   "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
   "prompt_version": "4",
   "current": {
@@ -159,11 +159,16 @@
         "STOP that account's old Autopilot alert first (isolate it) so nothing can reach either account while you work.",
         "TradersPost: find the new account in the broker/prop connection, name it like the alert (e.g. \"Topstep - Challenge Bank\"), enable it; disable the blown one. Point that account's strategy subscription at the new account only (one strategy = one account; no extra subscriptions) and check every traderspost_setup item (unlock if locked). The webhook normally stays the same; read it there, never show it.",
         "TradingView: set the new start date and size in that account's Autopilot and Breakout copies, keep every other setting.",
-        "Create the new Autopilot alert (same webhook, name per alert_name) and the Breakout alert (no webhook). Check both, then ask the user before leaving the Autopilot alert on. Delete the old alerts.",
+        "Ask the user first: a TradingView alert is ON the moment it is created or saved (it can't be saved switched off). After a yes, create the new Autopilot alert (same webhook, name per alert_name) and the Breakout alert (no webhook), check both, then delete the old alerts.",
         "Update My Zen plan and make sure the scheduled checks use it."
       ],
       "failure": "If a blown-account switch fails, do NOT restart the old alert (it would trade the blown account) and do not turn on an unchecked alert. Tell the user: \"<account> — switch not finished. Autopilot is NOT running on <account>. Your other accounts are unchanged.\""
-    }
+    },
+    "alert_facts": [
+      "A running alert keeps the script version and inputs it was created or last saved with; saving a new script version does not change it (tested 17 Dec 2026).",
+      "Creating or saving an alert turns it on at once; there is no 'save but stay off'. Ask the user before creating or saving an Autopilot alert.",
+      "Stopping an alert stops its events at once (tested 17 Dec 2026)."
+    ]
   },
   "actions": [
     "update_indicator",
