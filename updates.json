@@ -1,7 +1,7 @@
 {
   "feed": "Zen Update Feed",
   "feed_url": "https://zentrading.github.io/updates/updates.json",
-  "updated_at": "2026-12-17T00:20:00-06:00",
+  "updated_at": "2026-12-17T00:30:00-06:00",
   "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
   "prompt_version": "3",
   "current": {
@@ -31,12 +31,14 @@
     "alert_name": "<account #> · <account name> · <indicator> · <firm or broker> <size> · <style> · <level or risk>. Examples: \"4 · Challenge Bank · Autopilot Eval · Topstep 50K · Bank 2.5R · Aggressive\", \"1 · Express · Autopilot Funded · Topstep 50K · Dynamic 2R · Balanced\", \"2 · Live Cash · Autopilot Live Cash · Tradovate · K1 Max+ ⚡\"",
     "breakout_alert_name": "same as that account's Autopilot alert, with \"Breakout\" as the indicator (e.g. \"4 · Challenge Bank · Breakout · Topstep 50K · Bank 2.5R · Aggressive\"); no webhook",
     "plan_inputs": [
+      "account number + name",
       "account type (Challenge / Funded / Live cash)",
-      "firm",
+      "firm or broker",
       "account size",
+      "account start date",
       "style",
-      "level (challenge, funded) or risk (live cash; K1 Max+ has none)",
-      "account start date"
+      "Bank runner (Bank 1R only)",
+      "level (challenge, funded) or risk (live cash; K1 Max+ ⚡ has none)"
     ],
     "styles": {
       "note": "Use these exact option names from the indicator settings; never swap one for another. Short names are only for alert names.",
@@ -130,7 +132,8 @@
     "rollback": "If any step fails: remove the new alert and copy, restart the old alert, tell the user which version is running. If the old alert can't restart, tell the user right away that Autopilot is not running on that account.",
     "alert_name_rule": "Every Zen alert is named this way, so each alert shows which account and indicator it is, the plan or risk level, and the firm or broker. The name is a label: the webhook must still match that account's TradersPost strategy.",
     "notices": "A notice stays open until done, superseded, or past its deadline; info_only notices are told once.",
-    "plan_record": "My Zen plan keeps, per account: number + name, type, firm or broker, size, start date, style, level or risk, Autopilot chart version, Autopilot alert version (they can differ), alert name, last update date. After any update, the AI rewrites My Zen plan and the scheduled checks must use the new record (recreate the tasks if they hold a copy)."
+    "plan_record": "My Zen plan keeps, per account: number + name, type, firm or broker, size, start date, style, Bank runner (Bank 1R only), level or risk, Autopilot chart version, Autopilot alert version (they can differ), alert name, last update date. On an update, keep EVERY input from the snapshot of the old copy (not only style and level), then apply the update's settings_change. After any update, the AI rewrites My Zen plan and the scheduled checks must use the new record (recreate the tasks if they hold a copy).",
+    "freshness": "Check updated_at. If the mirror's updated_at is older than one you saw before, treat it as stale and say so."
   },
   "actions": [
     "update_indicator",
