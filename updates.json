@@ -1,7 +1,7 @@
 {
   "feed": "Zen Update Feed",
   "feed_url": "https://zentrading.github.io/updates/updates.json",
-  "updated_at": "2026-12-17T02:10:00-06:00",
+  "updated_at": "2026-12-17T02:40:00-06:00",
   "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
   "prompt_version": "4",
   "current": {
@@ -135,17 +135,19 @@
     "plan_record": "My Zen plan keeps, per account: number + name, type, firm or broker, size, start date, style, Bank runner (Bank 1R only), level or risk, Autopilot chart version, Autopilot alert version (they can differ), alert name, last update date. On an update, keep EVERY input from the snapshot of the old copy (not only style and level), then apply the update's settings_change. After any update, the AI rewrites My Zen plan and the scheduled checks must use the new record (recreate the tasks if they hold a copy).",
     "freshness": "Check updated_at. If the mirror's updated_at is older than one you saw before, treat it as stale and say so.",
     "traderspost_setup": {
-      "note": "Each account has its own TradersPost strategy and webhook. If the strategy or subscription settings are locked, unlock them first, change, then save.",
+      "note": "Each account has its own TradersPost strategy and webhook. Check the settings where they apply: open that account's subscription; if its \"Auto sync with <strategy>\" switch is ON, the strategy's settings apply (check them on the strategy); if it is OFF, the subscription's own settings apply (check those). If settings are locked, unlock them first, change, then save.",
       "subscription": [
         "linked to that account at the broker or prop firm, enabled",
         "auto-submit on",
-        "order type: market",
+        "order type: market (entries and exits)",
         "sides: long and short",
         "allow batch signals: on (entry and stop arrive together)",
         "allow signal overrides: on (the signal sets quantity, stop and limit prices)",
-        "add to position: allowed"
+        "add to position: leave as it is (not required; under review)"
       ],
-      "test_first": "TradersPost test mode can be turned on to check one signal, then turned off."
+      "test_first": "TradersPost test mode can be turned on to check one signal, then turned off.",
+      "plan_limit": "TradersPost plans limit how many accounts can be connected (prop firm challenge and funded accounts count as paper accounts). If there is no free slot, tell the user: disconnect the blown or passed account first, or upgrade the plan themselves. Never buy or upgrade anything for them.",
+      "security": "If TradersPost two-factor sign-in is off, suggest the user turns it on (they do it themselves)."
     },
     "new_account": {
       "events": {
