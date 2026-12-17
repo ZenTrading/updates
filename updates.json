@@ -1,7 +1,9 @@
 {
   "feed": "Zen Update Feed",
-  "updated_at": "2026-12-16T21:45:00-06:00",
+  "feed_url": "https://zentrading.github.io/updates/updates.json",
+  "updated_at": "2026-12-16T23:50:00-06:00",
   "note": "Information only. This feed never asks for money, log-ins, passwords or a new webhook address.",
+  "prompt_version": "2",
   "current": {
     "breakout": "v1.50",
     "autopilot_eval": "v0.96",
@@ -9,7 +11,79 @@
     "autopilot_live_cash": "v1.05",
     "contract": "CME_MINI:MNQH2027",
     "chart": "15 minutes",
-    "next_roll": "March 2027 (date will be posted here)"
+    "next_roll": "March 2027 (date posted here at least a week ahead)"
+  },
+  "setup": {
+    "scripts_where": "TradingView → Indicators → Invite-only scripts. The name ends with the version.",
+    "scripts": {
+      "breakout": "Zen Edge Breakout",
+      "autopilot_eval": "Zen Edge Autopilot · Eval",
+      "autopilot_funded": "Zen Edge Autopilot · Funded",
+      "autopilot_live_cash": "Zen Edge Autopilot · Live Cash"
+    },
+    "chart": "the contract in current.contract, 15-minute chart",
+    "alert_condition": "the indicator copy, then \"Any alert() function call\"",
+    "webhook": {
+      "breakout": "none, ever",
+      "autopilot": "that account's own TradersPost webhook; never shared between accounts"
+    },
+    "per_account": "one Autopilot copy and one Autopilot alert per account",
+    "alert_name": "ZEN <account> · <firm> <size> <type> · <style> <level or risk> · <version>  (example: ZEN A1 · Topstep 50K Challenge · Bank 1R Aggressive · v0.96)",
+    "breakout_alert_name": "ZEN BREAKOUT · <version>",
+    "plan_inputs": [
+      "account type (Challenge / Funded / Live cash)",
+      "firm",
+      "account size",
+      "style",
+      "level (challenge, funded) or risk (live cash; K1 Max+ has none)",
+      "account start date"
+    ],
+    "styles": {
+      "challenge": [
+        "Swing 3.65R",
+        "Bank 1R"
+      ],
+      "challenge_levels": [
+        "Safe",
+        "Balanced",
+        "Aggressive",
+        "Very aggressive",
+        "Custom"
+      ],
+      "funded": "level + the challenge style it passed with",
+      "live_cash": [
+        "Swing Runner",
+        "Bank Runner",
+        "Dynamic 2R A+",
+        "K1 Max+"
+      ],
+      "live_cash_risk": [
+        "Safe 1%",
+        "Balanced 2%",
+        "Aggressive 3%",
+        "Account Flip 5.3%",
+        "Custom"
+      ]
+    },
+    "plan_guides": {
+      "swing": "https://zentrading.s.gy/swing",
+      "bank": "https://zentrading.s.gy/bank"
+    },
+    "maintenance_windows_ct": [
+      "9:30 p.m. – 7:00 a.m.",
+      "2:00 p.m. – 3:00 p.m."
+    ],
+    "maintenance_rule": "Only inside a maintenance window, one account at a time, and only while that account is flat (no open trade, no ⏸ DAILY FLAT tag).",
+    "update_order": [
+      "save the copy's settings (not the webhook)",
+      "stop (don't delete) the old alert",
+      "add the new version and enter the same settings",
+      "create or edit the account's alert to use the new copy, same webhook",
+      "check: alert active, name shows the new version, alarm-clock icon on the new copy",
+      "delete the old alert and remove the old copy"
+    ],
+    "rollback": "If any step fails: remove the new alert and copy, restart the old alert, tell the user which version is running. If the old alert can't restart, tell the user right away that Autopilot is not running on that account.",
+    "notice_window_hours": 36
   },
   "actions": [
     "update_indicator",
@@ -43,6 +117,8 @@
         "recreate_alert"
       ],
       "only_when_flat": true,
+      "deadline": null,
+      "supersedes": null,
       "settings_change": {
         "input": "Trading style · Live cash",
         "from": "Swing Full Close",
@@ -73,6 +149,8 @@
         "recreate_alert"
       ],
       "only_when_flat": true,
+      "deadline": null,
+      "supersedes": null,
       "settings_change": null,
       "summary": "Fixed: the take-profit sold one contract too many when contracts split evenly."
     },
@@ -103,6 +181,8 @@
         "recreate_alert"
       ],
       "only_when_flat": true,
+      "deadline": null,
+      "supersedes": null,
       "settings_change": null,
       "summary": "Fixed: the take-profit sold one contract too many when contracts split evenly. Fixed: on a day the daily cap was hit, the ledger could show more than the cap."
     },
@@ -123,8 +203,15 @@
         "recreate_alert"
       ],
       "only_when_flat": true,
+      "deadline": null,
+      "supersedes": null,
       "settings_change": null,
       "summary": "A day stopped by the daily cap is now tagged (no new trades that session; skipped tag and ledger row on a blocked breakout). While a breakout candle is forming, a tag next to price shows the grade (A+ / B+ / C) and the minutes to the close."
     }
-  ]
+  ],
+  "fields": {
+    "deadline": "date to finish by, or null",
+    "supersedes": "id of an earlier update this one replaces, or null",
+    "prompt_version": "latest Zen AI prompt; if yours is older, get the new one from the Zen Discord"
+  }
 }
